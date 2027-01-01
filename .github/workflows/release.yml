@@ -24,7 +24,7 @@ jobs:
               dnf install -y -q libglvnd-glx libglvnd-egl mesa-libGL mesa-libEGL libxkbcommon fontconfig dbus-libs >/dev/null
               cd /tmp && /dist/dnfpilot-*-x86_64.AppImage --appimage-extract-and-run --selftest'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: appimage
           path: dist/*
@@ -40,7 +40,7 @@ jobs:
         run: |
           dnf install -y dist/*.noarch.rpm
           QT_QPA_PLATFORM=offscreen dnfpilot --selftest
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rpm
           path: dist/*.noarch.rpm
